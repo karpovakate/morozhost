@@ -106,7 +106,7 @@
   footer .legal{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
 
   .film{padding:28px 0 32px;border-bottom:1px solid var(--rule)}
-  .film video{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#000}
+  .film video{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#000;pointer-events:none}
   .film .caption{margin:12px 0 0;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--gray)}
 
   @media (max-width:900px){
@@ -172,12 +172,23 @@
 
 <section id="film" class="film">
   <div class="wrap">
-    <video controls muted loop playsinline preload="metadata" poster="film-poster.jpg" aria-label="Мороз Хост — как это работает">
+    <video autoplay muted loop playsinline preload="auto" poster="film-poster.jpg" aria-label="Мороз Хост — как это работает">
       <source src="morozhost.mp4" type="video/mp4">
     </video>
     <p class="caption">14 секунд: одна сеть на все устройства, до 20 подключений, 5 000 ₽ разово — без абонплаты.</p>
   </div>
 </section>
+<script>
+  (function () {
+    var v = document.querySelector('#film video');
+    if (!v) return;
+    v.muted = true;
+    var tryPlay = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (v.readyState >= 2) tryPlay();
+    v.addEventListener('loadeddata', tryPlay, { once: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+  })();
+</script>
 
 <section id="works">
   <div class="wrap">
