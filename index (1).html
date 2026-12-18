@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МОРОЗ ХОСТ — сеть, сервер, документы и привычные мессенджеры</title>
+<meta name="description" content="МОРОЗ ХОСТ: приватная сеть для сотрудников, свой сервер, единое хранилище документов и стабильная работа WhatsApp и Telegram на всех устройствах. Одно подключение до 20 устройств — 5 000 ₽ разово, без абонплаты; аренда сервера — от 500 ₽/мес хостингу.">
+<style>
+  :root{
+    --ink:#0d0f16; --red:#d71920; --gray:#808289; --gray-2:#989a9f;
+    --rule:#d9d9d9; --paper:#ffffff; --tint:#f6f6f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  a{color:var(--ink);text-decoration:none}
+  a:hover{color:var(--red)}
+  .sans{font-family:"Helvetica Neue",Arial,sans-serif}
+
+  .topline{border-bottom:1px solid var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+  .topline .wrap{display:flex;justify-content:space-between;align-items:center;padding:9px 22px;gap:14px}
+  .topline b{color:var(--red);font-weight:700}
+
+  .masthead{padding:26px 0 18px;border-bottom:3px solid var(--ink)}
+  .masthead .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .logo{font-size:clamp(17px,3vw,31px);line-height:1;letter-spacing:-.02em;color:var(--red);font-weight:700}
+  .logo span{color:var(--ink)}
+  .logo svg{display:block;height:clamp(38px,5vw,54px);width:auto}
+  .tagline{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gray);max-width:26em;text-align:right;line-height:1.7}
+
+  nav{border-bottom:1px solid var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+  nav .wrap{display:flex;gap:26px;flex-wrap:wrap;padding:12px 22px;font-size:12.5px;
+    letter-spacing:.1em;text-transform:uppercase}
+  nav a{color:var(--ink);border-bottom:2px solid transparent;padding-bottom:2px}
+  nav a:hover{border-color:var(--red);color:var(--red)}
+  nav .cta-nav{margin-left:auto;color:var(--red);font-weight:700}
+
+  .hero{padding:38px 0 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;border-bottom:1px solid var(--rule)}
+  .kicker{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:14px}
+  h1{font-size:clamp(16px,2.3vw,28px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+  .deck{font-size:18px;line-height:1.5;color:#2b2f3a;max-width:34em}
+  .byline{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gray);margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.9}
+  .side{border-left:1px solid var(--rule);padding-left:26px}
+  .side h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--red);margin:0 0 12px}
+  .facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}
+  .facts div:last-child{border-bottom:0}
+  .facts span:first-child{color:var(--gray);font-family:"Helvetica Neue",Arial,sans-serif;font-size:13.5px;padding-top:2px}
+  .facts span:last-child{font-weight:700;white-space:nowrap}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;margin-top:16px}
+  .btn:hover{background:#b2131a;color:#fff}
+
+  section{padding:40px 0;border-bottom:1px solid var(--rule)}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .section-head h2{font-size:clamp(18px,2.2vw,23px);margin:0;font-weight:700}
+  .section-head .num{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--red)}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px}
+  .cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+
+  ol.stories{list-style:none;counter-reset:s;margin:0;padding:0}
+  ol.stories li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;
+    padding:14px 0;border-bottom:1px solid var(--rule)}
+  ol.stories li:last-child{border-bottom:0}
+  ol.stories li::before{content:counter(s);font-family:"Helvetica Neue",Arial,sans-serif;
+    color:var(--red);font-size:13px;font-weight:700;padding-top:4px}
+  ol.stories b{display:block;font-size:19px;margin-bottom:3px}
+  ol.stories span{color:#3a4050;font-size:16.5px}
+
+  .price-table{width:100%;border-collapse:collapse}
+  .price-table caption{text-align:left;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;padding-bottom:10px}
+  .price-table td{padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:bottom;font-size:17.5px}
+  .price-table td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:16px}
+  .badge{display:inline-block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;background:var(--red);color:#fff;padding:3px 7px;margin-left:8px;vertical-align:middle}
+  .fine{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--gray);margin-top:14px;line-height:1.6}
+
+  .pull{border-top:3px solid var(--red);border-bottom:1px solid var(--rule);padding:26px 0;margin:0}
+  .pull p{font-size:clamp(21px,2.6vw,29px);line-height:1.35;margin:0;max-width:26em}
+  .pull cite{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:14px}
+
+  dl.faq{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px}
+  dl.faq .q{border-bottom:1px solid var(--rule);padding:16px 0}
+  dl.faq dt{font-weight:700;font-size:17.5px;margin-bottom:5px}
+  dl.faq dd{margin:0;color:#3a4050;font-size:16.5px}
+
+  .contact{background:var(--ink);color:#fff;padding:34px 0}
+  .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
+  .contact h2{color:#fff;font-size:clamp(24px,3vw,34px);margin:0 0 12px;line-height:1.15}
+  .contact p{color:#c7cad2;margin:0 0 8px}
+  .contact .kicker{color:#ff5a60}
+  .contact .mono{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px}
+  .contact a{color:#fff;border-bottom:1px solid #ff5a60}
+  .contact a:hover{color:#ff5a60}
+
+  footer{padding:26px 0 40px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--gray);line-height:1.8}
+  footer .brand{color:var(--red);font-weight:700;letter-spacing:.06em}
+  footer .legal{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+
+  .film{padding:28px 0 32px;border-bottom:1px solid var(--rule)}
+  .film video{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#000;pointer-events:none}
+  .film .caption{margin:12px 0 0;font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--gray)}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:26px}
+    .side{border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:20px}
+    .cols,.cols-3,dl.faq,.contact .wrap{grid-template-columns:1fr;gap:0}
+    .cols-3 > *{margin-bottom:22px}
+    body{font-size:18px}
+    .tagline{text-align:left}
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cpath%20d%3D%22M0.00%2C26.00%20L0.00%2C102.00%20L0.03%2C103.28%20L0.13%2C104.55%20L0.28%2C105.81%20L0.50%2C107.07%20L0.78%2C108.32%20L1.12%2C109.55%20L1.52%2C110.76%20L1.98%2C111.95%20L2.50%2C113.12%20L3.07%2C114.26%20L3.70%2C115.37%20L4.38%2C116.44%20L5.12%2C117.49%20L5.90%2C118.49%20L6.74%2C119.46%20L7.62%2C120.38%20L8.54%2C121.26%20L9.51%2C122.10%20L10.51%2C122.88%20L11.56%2C123.62%20L12.63%2C124.30%20L13.74%2C124.93%20L14.88%2C125.50%20L16.05%2C126.02%20L17.24%2C126.48%20L18.45%2C126.88%20L19.68%2C127.22%20L20.93%2C127.50%20L22.19%2C127.72%20L23.45%2C127.87%20L24.72%2C127.97%20L26.00%2C128.00%20L102.00%2C128.00%20L103.28%2C127.97%20L104.55%2C127.87%20L105.81%2C127.72%20L107.07%2C127.50%20L108.32%2C127.22%20L109.55%2C126.88%20L110.76%2C126.48%20L111.95%2C126.02%20L113.12%2C125.50%20L114.26%2C124.93%20L115.37%2C124.30%20L116.44%2C123.62%20L117.49%2C122.88%20L118.49%2C122.10%20L119.46%2C121.26%20L120.38%2C120.38%20L121.26%2C119.46%20L122.10%2C118.49%20L122.88%2C117.49%20L123.62%2C116.44%20L124.30%2C115.37%20L124.93%2C114.26%20L125.50%2C113.12%20L126.02%2C111.95%20L126.48%2C110.76%20L126.88%2C109.55%20L127.22%2C108.32%20L127.50%2C107.07%20L127.72%2C105.81%20L127.87%2C104.55%20L127.97%2C103.28%20L128.00%2C102.00%20L128.00%2C26.00%20L127.97%2C24.72%20L127.87%2C23.45%20L127.72%2C22.19%20L127.50%2C20.93%20L127.22%2C19.68%20L126.88%2C18.45%20L126.48%2C17.24%20L126.02%2C16.05%20L125.50%2C14.88%20L124.93%2C13.74%20L124.30%2C12.63%20L123.62%2C11.56%20L122.88%2C10.51%20L122.10%2C9.51%20L121.26%2C8.54%20L120.38%2C7.62%20L119.46%2C6.74%20L118.49%2C5.90%20L117.49%2C5.12%20L116.44%2C4.38%20L115.37%2C3.70%20L114.26%2C3.07%20L113.12%2C2.50%20L111.95%2C1.98%20L110.76%2C1.52%20L109.55%2C1.12%20L108.32%2C0.78%20L107.07%2C0.50%20L105.81%2C0.28%20L104.55%2C0.13%20L103.28%2C0.03%20L102.00%2C0.00%20L26.00%2C0.00%20L24.72%2C0.03%20L23.45%2C0.13%20L22.19%2C0.28%20L20.93%2C0.50%20L19.68%2C0.78%20L18.45%2C1.12%20L17.24%2C1.52%20L16.05%2C1.98%20L14.88%2C2.50%20L13.74%2C3.07%20L12.63%2C3.70%20L11.56%2C4.38%20L10.51%2C5.12%20L9.51%2C5.90%20L8.54%2C6.74%20L7.62%2C7.62%20L6.74%2C8.54%20L5.90%2C9.51%20L5.12%2C10.51%20L4.38%2C11.56%20L3.70%2C12.63%20L3.07%2C13.74%20L2.50%2C14.88%20L1.98%2C16.05%20L1.52%2C17.24%20L1.12%2C18.45%20L0.78%2C19.68%20L0.50%2C20.93%20L0.28%2C22.19%20L0.13%2C23.45%20L0.03%2C24.72%20Z%22%20fill%3D%22%23d71920%22%2F%3E%3Cpath%20d%3D%22M64.00%2C58.00%20L69.21%2C45.21%20L64.00%2C18.00%20L58.79%2C45.21%20Z%20M50.33%2C50.09%20L24.16%2C41.00%20L45.12%2C59.12%20L58.80%2C61.00%20Z%20M82.88%2C59.12%20L103.84%2C41.00%20L77.67%2C50.09%20L69.20%2C61.00%20Z%20M58.80%2C67.00%20L45.12%2C68.88%20L24.16%2C87.00%20L50.33%2C77.91%20Z%20M77.67%2C77.91%20L103.84%2C87.00%20L82.88%2C68.88%20L69.20%2C67.00%20Z%20M58.79%2C82.79%20L64.00%2C110.00%20L69.21%2C82.79%20L64.00%2C70.00%20Z%22%20fill%3D%22%23ffffff%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body>
+
+<div class="topline">
+  <div class="wrap">
+    <span><b>МОРОЗ ХОСТ</b> · сеть, сервер, документы, мессенджеры</span>
+    <span class="sans">Республика Крым · работа по всей России</span>
+  </div>
+</div>
+
+<div class="masthead">
+  <div class="wrap">
+    <div><div class="logo"><svg viewBox="0 0 533.76 92.00" role="img" aria-label="МОРОЗ ХОСТ"><g transform="translate(0,0.0) scale(0.71875)"><path d="M64.00,56.00 L70.99,37.92 L64.00,0.00 L57.01,37.92 Z M44.91,44.91 L8.57,32.00 L37.92,57.01 L57.07,60.00 Z M90.08,57.01 L119.43,32.00 L83.09,44.91 L70.93,60.00 Z M57.07,68.00 L37.92,70.99 L8.57,96.00 L44.91,83.09 Z M83.09,83.09 L119.43,96.00 L90.08,70.99 L70.93,68.00 Z M57.01,90.08 L64.00,128.00 L70.99,90.08 L64.00,72.00 Z" fill="#d71920" fill-rule="evenodd"/></g><g fill="#0d0f16"><g transform="translate(112.00,68.50) scale(0.05625,-0.05625)"><g transform="translate(0.0,0)"><path d="M456 -10 158 764V61L254 21V0H40V21L134 61V764L42 778V800H263L514 158L770 800H972V778L880 764V36L972 21V0H678V21L770 36V734L474 -10Z"/></g><g transform="translate(1024.0,0)"><path d="M54 400Q54 523 102.0 618.5Q150 714 236.0 767.0Q322 820 431 820Q540 820 626.0 767.0Q712 714 760.0 618.5Q808 523 808 400Q808 277 760.0 181.5Q712 86 626.0 33.0Q540 -20 431 -20Q322 -20 236.0 33.0Q150 86 102.0 181.5Q54 277 54 400ZM684 323V477Q684 576 651.0 648.5Q618 721 560.5 759.0Q503 797 431 797Q358 797 301.0 759.0Q244 721 211.0 648.5Q178 576 178 477V323Q178 224 211.0 151.5Q244 79 301.0 41.0Q358 3 431 3Q503 3 560.5 41.0Q618 79 651.0 151.5Q684 224 684 323Z"/></g><g transform="translate(1898.0,0)"><path d="M40 21 132 36V764L40 778V800H354Q502 800 574.0 737.0Q646 674 646 555Q646 436 574.0 373.0Q502 310 354 310H242V36L334 21V0H40ZM340 334Q525 334 525 535V575Q525 775 340 775H242V334Z"/></g><g transform="translate(2594.0,0)"><path d="M54 400Q54 523 102.0 618.5Q150 714 236.0 767.0Q322 820 431 820Q540 820 626.0 767.0Q712 714 760.0 618.5Q808 523 808 400Q808 277 760.0 181.5Q712 86 626.0 33.0Q540 -20 431 -20Q322 -20 236.0 33.0Q150 86 102.0 181.5Q54 277 54 400ZM684 323V477Q684 576 651.0 648.5Q618 721 560.5 759.0Q503 797 431 797Q358 797 301.0 759.0Q244 721 211.0 648.5Q178 576 178 477V323Q178 224 211.0 151.5Q244 79 301.0 41.0Q358 3 431 3Q503 3 560.5 41.0Q618 79 651.0 151.5Q684 224 684 323Z"/></g><g transform="translate(3468.0,0)"><path d="M150 41 84 -10H63V247H84L142 80Q142 77 167.0 57.0Q192 37 235.0 20.0Q278 3 336 3Q421 3 462.0 56.0Q503 109 503 205V216Q503 310 457.0 359.5Q411 409 311 409H239V431H311Q391 431 430.5 475.5Q470 520 470 605V611Q470 705 432.5 751.0Q395 797 326 797Q277 797 241.5 784.5Q206 772 185.5 757.0Q165 742 165 740L103 572H82V820H103L170 774Q170 775 192.5 787.5Q215 800 250.0 810.0Q285 820 327 820Q465 820 527.5 765.0Q590 710 590 613Q590 539 542.5 487.0Q495 435 401 423Q518 405 570.0 349.0Q622 293 622 206Q622 95 550.0 37.5Q478 -20 336 -20Q286 -20 245.0 -6.5Q204 7 177.0 23.0Q150 39 150 41Z"/></g></g></g><g fill="#d71920"><g transform="translate(359.22,68.50) scale(0.05625,-0.05625)"><g transform="translate(0.0,0)"><path d="M2 0V21L101 77L330 383L77 764L-8 778V800H295V778L216 766L410 472L603 730L484 778V800H723V778L628 725L424 452L701 35L787 21V0H483V21L562 34L344 362L123 68L241 21V0Z"/></g><g transform="translate(772.0,0)"><path d="M54 400Q54 523 102.0 618.5Q150 714 236.0 767.0Q322 820 431 820Q540 820 626.0 767.0Q712 714 760.0 618.5Q808 523 808 400Q808 277 760.0 181.5Q712 86 626.0 33.0Q540 -20 431 -20Q322 -20 236.0 33.0Q150 86 102.0 181.5Q54 277 54 400ZM684 323V477Q684 576 651.0 648.5Q618 721 560.5 759.0Q503 797 431 797Q358 797 301.0 759.0Q244 721 211.0 648.5Q178 576 178 477V323Q178 224 211.0 151.5Q244 79 301.0 41.0Q358 3 431 3Q503 3 560.5 41.0Q618 79 651.0 151.5Q684 224 684 323Z"/></g><g transform="translate(1646.0,0)"><path d="M54 400Q54 524 99.5 619.5Q145 715 228.5 767.5Q312 820 421 820Q464 820 508.5 805.0Q553 790 589 763L656 820H677V572H656L594 727Q559 759 512.5 778.0Q466 797 421 797Q351 797 297.5 761.0Q244 725 214.0 656.0Q184 587 184 492V309Q184 214 213.0 145.0Q242 76 294.0 39.5Q346 3 416 3Q467 3 518.0 25.5Q569 48 603 86L661 247H682V-10H661L589 41Q553 12 507.0 -4.0Q461 -20 416 -20Q307 -20 225.0 33.0Q143 86 98.5 181.0Q54 276 54 400Z"/></g><g transform="translate(2403.0,0)"><path d="M203 0V21L295 36V775H130L54 577H25V800H676V577H646L571 775H405V36L497 21V0Z"/></g></g></g></svg></div></div>
+    <div class="tagline">Приватная сеть<br>свой сервер<br>документы и мессенджеры</div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#works">Что настраиваю</a>
+    <a href="#prices">Цены</a>
+    <a href="#how">Порядок</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#contact" class="cta-nav">WhatsApp · Telegram →</a>
+  </div>
+</nav>
+
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Сеть · сервер · документы · мессенджеры</div>
+    <h1>Сотрудники в одной сети, документы в одном месте, все на связи</h1>
+    <p class="deck">Настрою приватную сеть, свой сервер и единое хранилище документов. WhatsApp и Telegram работают на всех рабочих устройствах — в офисе, дома и в поездке. Работа разовая: вы получаете работающую систему, доступы и инструкцию.</p>
+    <div class="byline">
+      Одно подключение — 5 000 ₽, до 20 устройств · абонплаты нет<br>
+      Аренда сервера — от 500 ₽/мес · подключение устройства — 1 000 ₽
+    </div>
+  </div>
+  <div class="side">
+    <h3>Коротко</h3>
+    <div class="facts">
+      <div><span>Одно подключение</span><span>5 000 ₽</span></div>
+      <div><span>Устройств включено</span><span>до 20</span></div>
+      <div><span>Абонплата нам</span><span>0 ₽</span></div>
+      <div><span>Аренда сервера</span><span>от 500 ₽/мес</span></div>
+      <div><span>Устройство</span><span>1 000 ₽</span></div>
+      <div><span>Настройка</span><span>1–2 дня</span></div>
+    </div>
+    <a class="btn" href="#contact">Обсудить задачу</a>
+  </div>
+</div>
+
+<section id="film" class="film">
+  <div class="wrap">
+    <video autoplay muted loop playsinline preload="auto" poster="film-poster.jpg" aria-label="Мороз Хост — как это работает">
+      <source src="morozhost.mp4" type="video/mp4">
+    </video>
+    <p class="caption">14 секунд: одна сеть на все устройства, до 20 подключений, 5 000 ₽ разово — без абонплаты.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var v = document.querySelector('#film video');
+    if (!v) return;
+    v.muted = true;
+    var tryPlay = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (v.readyState >= 2) tryPlay();
+    v.addEventListener('loadeddata', tryPlay, { once: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+  })();
+</script>
+
+<section id="works">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Что настраиваю</h2></div>
+    <div class="cols">
+      <ol class="stories">
+        <li><div><b>Приватная сеть</b><span>Сотрудники, офис и сервер в одном защищённом контуре. Трафик шифруется, содержимое не видит ни провайдер, ни открытый Wi-Fi в кафе.</span></div></li>
+        <li><div><b>Свой сервер</b><span>Отдельная машина только для вас: свой IP, никаких соседей. Размещаем в России или за границей — по вашему решению.</span></div></li>
+      </ol>
+      <ol class="stories" style="counter-reset:s 2">
+        <li><div><b>Единое хранилище документов</b><span>Файлы, сканы и архивы в одном месте вместо папок на трёх компьютерах и пересылки себе в мессенджер. Доступ по ролям, история версий.</span></div></li>
+        <li><div><b>Привычные мессенджеры</b><span>WhatsApp и Telegram работают на всех рабочих устройствах — в офисе, дома, в поездке. Сотрудник всегда на связи с вами и в общей рабочей группе.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Цены</h2></div>
+    <div class="cols">
+      <div>
+        <table class="price-table">
+          <caption>Разовая настройка</caption>
+          <tr><td>Одно подключение, сеть до 20 устройств<span class="badge">хит</span></td><td>5 000 ₽</td></tr>
+          <tr><td>Устройства свыше 20</td><td>по договорённости</td></tr>
+          <tr><td>Обслуживание у нас</td><td>0 ₽</td></tr>
+          <tr><td>Аренда сервера у хостинга</td><td>от 500 ₽/мес</td></tr>
+          <tr><td>Единое хранилище документов</td><td>по расчёту</td></tr>
+          <tr><td>Сервер с нуля</td><td>по расчёту</td></tr>
+          <tr><td>Подключение или блокировка устройства</td><td>1 000 ₽</td></tr>
+        </table>
+      </div>
+      <div>
+        <p class="fine" style="margin-top:0"><strong>Что входит в настройку сети:</strong> сервер, сеть, доступы для каждого устройства, проверка подключения, инструкция для сотрудников, передача всех паролей и ключей вам.</p>
+        <p class="fine"><strong>Что оплачивается отдельно:</strong> аренда сервера — напрямую хостингу, по вашему тарифу (обычно от 500 ₽ в месяц). Мы не берём наценку и не держим сервер в своём аккаунте, если вы этого не хотите. Ежемесячного обслуживания с нашей стороны нет: заплатили один раз — система ваша. Единственный регулярный платёж — аренда самого сервера хостингу (обычно 500–700 ₽/мес), её вы платите напрямую.</p>
+        <p class="fine"><strong>Мессенджеры.</strong> После настройки WhatsApp и Telegram работают на всех подключённых устройствах без переподключений и «поймать сеть». Новое устройство — 1 000 ₽.</p>
+        <p class="fine">Работаем по договору с ИП, оплата по счёту, закрывающие документы. Смета фиксируется до начала работ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <blockquote class="pull">
+    <p>Сервер и доступы остаются вашими. Мы не привязываем вас к своему аккаунту — уйти или позвать другого специалиста можно в любой момент.</p>
+    <cite>Как мы работаем</cite>
+  </blockquote>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Порядок работы</h2></div>
+    <div class="cols-3">
+      <div>
+        <div class="kicker">Шаг первый</div>
+        <h3 style="font-size:20px;margin:0 0 6px">15 минут разговора</h3>
+        <p style="margin:0;color:#3a4050;font-size:16.5px">Сколько человек, какие устройства, где сервер, что нужно открывать. Сразу говорим, если задача решается проще и дешевле.</p>
+      </div>
+      <div>
+        <div class="kicker">Шаг второй</div>
+        <h3 style="font-size:20px;margin:0 0 6px">Настройка — 1–2 дня</h3>
+        <p style="margin:0;color:#3a4050;font-size:16.5px">Сервер, сеть, документы, доступы на каждое устройство, проверка с сотрудником. Ничего не меняем без предупреждения.</p>
+      </div>
+      <div>
+        <div class="kicker">Шаг третий</div>
+        <h3 style="font-size:20px;margin:0 0 6px">Передача</h3>
+        <p style="margin:0;color:#3a4050;font-size:16.5px">Вы получаете ключи, пароли, схему и инструкцию. Дальше новые устройства — по 1 000 ₽ за штуку, по запросу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>Вопросы</h2></div>
+    <dl class="faq">
+      <div class="q"><dt>Чей сервер и чей аккаунт?</dt><dd>Ваш: арендуете и оформляете на себя, платите хостингу напрямую. Мы работаем по доступам и не привязываем вас к своему аккаунту.</dd></div>
+      <div class="q"><dt>Где можно разместить сервер?</dt><dd>В России или за границей — по вашему решению и в зависимости от того, с кем вы работаете и где храните данные.</dd></div>
+      <div class="q"><dt>Что с уволенным сотрудником?</dt><dd>По вашему запросу блокируем устройство — 1 000 ₽, доступ закрывается сразу, остальные продолжают работать.</dd></div>
+      <div class="q"><dt>Будут ли работать WhatsApp и Telegram?</dt><dd>Да, на всех подключённых устройствах — это часть настройки. Сотрудник остаётся с вами в общей группе, где бы он ни находился.</dd></div>
+      <div class="q"><dt>Заключаете договор?</dt><dd>Да, работаем как ИП: договор, счёт, акт. Оплата по безналу.</dd></div>
+      <div class="q"><dt>Что вы не делаете?</dt><dd>Не обещаем доступ к заблокированным ресурсам и не настраиваем сервисы для обхода ограничений. Настраиваем вашу сеть, сервер и документы — как ими пользоваться, решаете вы.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Связаться</div>
+      <h2>Расскажите, сколько у вас людей и устройств</h2>
+      <p>Отвечаю в WhatsApp и Telegram в течение 15–30 минут с 9:00 до 21:00. Назову точную стоимость и срок сразу, без «менеджер свяжется с вами».</p>
+    </div>
+    <div>
+      <p class="mono"><strong>WhatsApp:</strong> <a href="https://wa.me/7XXXXXXXXXX">+7 ___ ___-__-__</a></p>
+      <p class="mono"><strong>Telegram:</strong> <a href="https://t.me/morozhost">@morozhost</a></p>
+      <p class="mono"><strong>Почта:</strong> <a href="mailto:info@morozhost.ru">info@morozhost.ru</a></p>
+      <p class="mono" style="margin-top:14px;color:#989aa2">Работа по договору с ИП, оплата по счёту, закрывающие документы.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">МОРОЗ ХОСТ</span> · сеть, сервер, документы и мессенджеры · Республика Крым
+    <div class="legal">
+      Индивидуальный предприниматель Карпова Екатерина Валерьевна · ИНН 910306721755<br>
+      Р/с 40802810622480001356 · ФИЛИАЛ «ЦЕНТРАЛЬНЫЙ» БАНКА ВТБ (ПАО)<br>
+      К/с 30101810145250000411 · БИК 044525411
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
